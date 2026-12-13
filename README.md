@@ -1,11 +1,36 @@
-<div align="center">
+# Poornima Institute of Engineering & Technology (PIET), Jaipur
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Modern redesigned institutional website for **Poornima Institute of Engineering & Technology (PIET), Jaipur** built with React, TypeScript, Tailwind CSS v4, Motion, and Lenis smooth scrolling.
 
-  <h1>Built with AI Studio</h2>
+## Local Development
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+The development server starts on `http://localhost:3000`.
 
-</div>
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+Outputs a static, relative-path production bundle to `dist/` that works on both root domains and GitHub Pages project subpaths (`https://<username>.github.io/<repo-name>/`).
+
+## Deploy to GitHub Pages (Automatic)
+
+This repository includes a pre-configured GitHub Actions workflow at `.github/workflows/deploy.yml`:
+
+1. Push this project to a GitHub repository on the `main` branch.
+2. Open your repository **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Every push to `main` (or manual run from the **Actions** tab) automatically builds and publishes `dist/` to GitHub Pages.
+
+## Deploy to Vercel / Netlify
+
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Environment variables:** None required (100% static frontend).

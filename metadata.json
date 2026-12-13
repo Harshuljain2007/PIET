@@ -1,0 +1,6 @@
+{
+  "name": "Poornima Institute of Engineering & Technology",
+  "description": "Official institutional web redesign for Poornima Institute of Engineering & Technology (PIET), Jaipur — UGC Autonomous, NAAC Grade 'A' accredited engineering college offering B.Tech programs, AICTE IDEA Lab, PBIC incubation, and campus placements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
