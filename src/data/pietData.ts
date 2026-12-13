@@ -1,3 +1,4 @@
+import pietLogoImg from '../assets/images/official/piet_logo.png';
 import campusHeroImg from '../assets/images/official/main_building_alt.jpg';
 import campusSideImg from '../assets/images/official/main_building.jpg';
 import academicBlockImg from '../assets/images/official/academic_block.jpg';
@@ -11,6 +12,7 @@ import conferenceImg from '../assets/images/official/conference_icracs.jpg';
 import hostelImg from '../assets/images/official/hostel_building.jpg';
 
 export const IMAGES = {
+  logo: pietLogoImg,
   campusHero: campusHeroImg,
   campusSide: campusSideImg,
   academicBlock: academicBlockImg,

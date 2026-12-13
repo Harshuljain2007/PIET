@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { GraduationCap } from 'lucide-react';
+import { IMAGES } from '../data/pietData';
 import { AnimatedCounter, ScrambleText } from './TextEffects';
 import { SMOOTH_EASE } from './MotionPrimitives';
 
@@ -61,12 +61,16 @@ export function SplashScreen({ visible, onComplete }: SplashScreenProps) {
             className="relative z-10 flex flex-col items-center text-center max-w-xl"
           >
             <motion.div
-              initial={{ scale: 0.8, rotate: -6 }}
-              animate={{ scale: 1, rotate: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.6, ease: SMOOTH_EASE }}
-              className="w-16 h-16 rounded-2xl bg-[#1D63ED] flex items-center justify-center shadow-lg shadow-[#1D63ED]/35 mb-6"
+              className="bg-white rounded-2xl px-5 py-3 shadow-xl shadow-black/25 mb-6"
             >
-              <GraduationCap className="w-9 h-9 text-white" />
+              <img
+                src={IMAGES.logo}
+                alt="Poornima Institute of Engineering & Technology (PIET), Jaipur"
+                className="h-12 sm:h-14 w-auto object-contain"
+              />
             </motion.div>
 
             <p className="text-xs font-mono tracking-[0.22em] uppercase text-[#60A5FA] mb-3">

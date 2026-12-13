@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { GraduationCap, Search, Moon, Sun, Menu, X, Phone, Mail } from 'lucide-react';
+import { Search, Moon, Sun, Menu, X, Phone, Mail } from 'lucide-react';
+import { IMAGES } from '../data/pietData';
 import { ScrollProgressBar, SMOOTH_EASE } from './MotionPrimitives';
 import { smoothScrollTo } from '../utils/smoothScroll';
 
@@ -121,28 +122,23 @@ export function Navbar({
           scrolled ? 'shadow-md shadow-slate-900/5 dark:shadow-black/30' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
           <a
             href="#top"
             onClick={(e) => handleNavClick(e, '#top')}
-            className="flex items-center gap-3 shrink-0 group whitespace-nowrap"
+            aria-label="Poornima Institute of Engineering and Technology (PIET), Jaipur — Home"
+            className="flex items-center shrink-0 group rounded-lg dark:bg-white dark:px-2.5 dark:py-1 transition-all duration-300"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#1D63ED] group-hover:bg-[#1550C9] flex items-center justify-center shadow-sm shadow-[#1D63ED]/25 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
-              <GraduationCap className="w-5 h-5 text-white" />
-            </div>
-            <div className="leading-none">
-              <span className="block text-[17px] font-extrabold tracking-tight text-[#0F1E36] dark:text-white">
-                PIET
-              </span>
-              <span className="block text-[10px] font-semibold tracking-[0.2em] uppercase text-slate-500 dark:text-slate-400 mt-0.5">
-                JAIPUR
-              </span>
-            </div>
+            <img
+              src={IMAGES.logo}
+              alt="Poornima Institute of Engineering & Technology (PIET), Jaipur"
+              className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+            />
           </a>
 
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-7 text-sm font-medium"
+            className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeHash === link.href;

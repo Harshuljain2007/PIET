@@ -1,4 +1,5 @@
-import { GraduationCap, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
+import { IMAGES } from '../data/pietData';
 import { smoothScrollTo } from '../utils/smoothScroll';
 
 interface FooterProps {
@@ -17,18 +18,12 @@ export function Footer({ onOpenApply, onReplaySplash }: FooterProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1D63ED] flex items-center justify-center">
-                <GraduationCap className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <p className="text-lg font-extrabold text-white leading-tight">
-                  Poornima Institute of Engineering &amp; Technology
-                </p>
-                <p className="text-[11px] font-semibold tracking-widest uppercase text-[#60A5FA]">
-                  PIET Jaipur · Est. 2007
-                </p>
-              </div>
+            <div className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 shadow-sm">
+              <img
+                src={IMAGES.logo}
+                alt="Poornima Institute of Engineering & Technology (PIET), Jaipur"
+                className="h-10 sm:h-11 w-auto object-contain"
+              />
             </div>
             <p className="text-xs text-slate-400 leading-relaxed max-w-md">
               Under Shanti Education Society (Poornima Foundation). UGC Autonomous Institution ·
