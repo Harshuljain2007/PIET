@@ -275,21 +275,25 @@ export function LiveCounter({
 }
 
 /**
- * 5. Typing Animation (letters appear one by one, cycling cleanly through phrases)
+ * 5. Typing Animation (letters appear one by one with zero layout shift)
  */
 interface TypingTextProps {
   words: string[];
   typingSpeed?: number;
   deletingSpeed?: number;
   pauseMs?: number;
+  loop?: boolean;
+  active?: boolean;
   className?: string;
 }
 
 export function TypingText({
   words,
-  typingSpeed = 75,
+  typingSpeed = 68,
   deletingSpeed = 42,
   pauseMs = 2200,
+  loop = true,
+  active = true,
   className = '',
 }: TypingTextProps) {
   const reduced = usePrefersReducedMotion();
@@ -297,15 +301,31 @@ export function TypingText({
   const [charCount, setCharCount] = useState(reduced ? words[0].length : 0);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  const longestWord = words.reduce(
+    (longest, current) => (current.length > longest.length ? current : longest),
+    words[0] ?? ''
+  );
+
+  // Reset typing cleanly whenever active transitions back to false (e.g. replaying splash)
+  useEffect(() => {
+    if (!active && !reduced) {
+      setWordIndex(0);
+      setCharCount(0);
+      setIsDeleting(false);
+    }
+  }, [active, reduced]);
+
   useEffect(() => {
     if (reduced) {
       setCharCount(words[0].length);
       return;
     }
+    if (!active) return;
 
     const currentWord = words[wordIndex % words.length];
 
     if (!isDeleting && charCount === currentWord.length) {
+      if (!loop && words.length <= 1) return;
       const pauseTimer = window.setTimeout(() => setIsDeleting(true), pauseMs);
       return () => window.clearTimeout(pauseTimer);
     }
@@ -324,19 +344,26 @@ export function TypingText({
     );
 
     return () => window.clearTimeout(timer);
-  }, [charCount, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseMs, reduced]);
+  }, [charCount, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseMs, loop, active, reduced]);
 
   const displayed = reduced ? words[0] : words[wordIndex % words.length].slice(0, charCount);
 
   return (
-    <span className={className}>
-      {displayed}
-      {!reduced && (
-        <span
-          aria-hidden="true"
-          className="inline-block w-[3px] h-[0.88em] ml-1 align-middle bg-current animate-caret"
-        />
-      )}
+    <span className={`relative inline-block align-baseline whitespace-nowrap ${className}`}>
+      {/* Invisible ghost reserves exact width/height so words never wrap or jump mid-typing */}
+      <span className="invisible select-none whitespace-pre" aria-hidden="true">
+        {longestWord}
+      </span>
+      <span className="sr-only">{words[0]}</span>
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-0 inline-flex items-baseline whitespace-pre"
+      >
+        <span>{displayed}</span>
+        {!reduced && (
+          <span className="inline-block w-[3px] h-[0.82em] ml-1 self-center bg-current animate-caret" />
+        )}
+      </span>
     </span>
   );
 }

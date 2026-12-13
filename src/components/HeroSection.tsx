@@ -13,16 +13,12 @@ import { smoothScrollTo } from '../utils/smoothScroll';
 
 interface HeroSectionProps {
   onOpenApply: () => void;
+  startTyping?: boolean;
 }
 
-const TYPING_PHRASES = [
-  'Quality Education',
-  'Applied Research',
-  'Autonomous Rigor',
-  'Future Engineering',
-];
+const HERO_TYPING_TEXT = ['Quality Education'];
 
-export function HeroSection({ onOpenApply }: HeroSectionProps) {
+export function HeroSection({ onOpenApply, startTyping = true }: HeroSectionProps) {
   const heroRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -69,7 +65,7 @@ export function HeroSection({ onOpenApply }: HeroSectionProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: SMOOTH_EASE }}
-            className="max-w-2xl"
+            className="max-w-3xl"
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-slate-100 mb-7">
               <Sparkles className="w-3.5 h-3.5 text-[#60A5FA]" />
@@ -77,14 +73,19 @@ export function HeroSection({ onOpenApply }: HeroSectionProps) {
             </div>
 
             <h1
-              className="font-extrabold text-white tracking-tight leading-[1.08]"
-              style={{ fontSize: 'clamp(2.5rem, 5vw, 4.15rem)' }}
+              className="font-extrabold text-white tracking-tight leading-[1.12]"
+              style={{ fontSize: 'clamp(1.95rem, 4.3vw, 3.75rem)' }}
             >
-              Build Your Future
-              <br />
-              With{' '}
-              <span className="text-[#60A5FA] block sm:inline">
-                <TypingText words={TYPING_PHRASES} />
+              <span className="block">Build Your Future</span>
+              <span className="block mt-1">
+                With{' '}
+                <TypingText
+                  words={HERO_TYPING_TEXT}
+                  loop={false}
+                  active={startTyping}
+                  typingSpeed={65}
+                  className="text-[#60A5FA]"
+                />
               </span>
             </h1>
 

@@ -78,7 +78,10 @@ export default function App() {
         />
 
         <main className="flex-1">
-          <HeroSection onOpenApply={() => handleOpenApply()} />
+          <HeroSection
+            onOpenApply={() => handleOpenApply()}
+            startTyping={!showSplash}
+          />
           <AboutLeadershipSection />
           <AcademicsSection onSelectProgram={(program) => setSelectedProgram(program)} />
           <CampusLifeSection />
